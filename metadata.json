@@ -1,0 +1,6 @@
+{
+  "name": "NEON TAP 10",
+  "description": "A high-voltage 10-second neon arcade clicker challenge with live CPS, reactive hand animations, Web Audio synthesis, rank ladder, and local top-10 leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-arcade: 'Press Start 2P', monospace;
+    --font-display: 'Orbitron', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  html,
+  body {
+    background-color: #05030c;
+    color: #f8fafc;
+    font-family: var(--font-display);
+    overflow-x: hidden;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-arcade {
+  font-family: var(--font-arcade);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Prevent accidental text selection & double-tap zoom on rapid play areas */
+.no-select-tap {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* CRT Scanlines & subtle cabinet flicker */
+.crt-scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.28) 50%
+  );
+  background-size: 100% 4px;
+}
+
+@keyframes crt-flicker {
+  0%, 100% {
+    opacity: 0.96;
+  }
+  50% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0.94;
+  }
+  54% {
+    opacity: 0.99;
+  }
+}
+
+.crt-flicker {
+  animation: crt-flicker 4s infinite steps(1);
+}
+
+/* Perspective Arcade Grid Floor */
+@keyframes grid-scroll {
+  0% {
+    transform: perspective(480px) rotateX(68deg) translateY(0);
+  }
+  100% {
+    transform: perspective(480px) rotateX(68deg) translateY(60px);
+  }
+}
+
+.arcade-grid-floor {
+  background-image:
+    linear-gradient(to right, rgba(255, 42, 133, 0.36) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 243, 255, 0.36) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform-origin: center top;
+  animation: grid-scroll 1.6s linear infinite;
+}
+
+/* Sweeping Laser Beams */
+@keyframes laser-sweep-left {
+  0%, 100% {
+    transform: rotate(-28deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: rotate(12deg);
+    opacity: 0.65;
+  }
+}
+
+@keyframes laser-sweep-right {
+  0%, 100% {
+    transform: rotate(28deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: rotate(-12deg);
+    opacity: 0.65;
+  }
+}
+
+.laser-left {
+  animation: laser-sweep-left 7s ease-in-out infinite;
+}
+
+.laser-right {
+  animation: laser-sweep-right 6.2s ease-in-out infinite;
+}
+
+/* Violent panic timer pulse for last 3 seconds */
+@keyframes panic-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.11);
+  }
+}
+
+.animate-panic-pulse {
+  animation: panic-pulse 0.28s ease-in-out infinite;
+}
+
+/* Heartbeat border strobe */
+@keyframes red-edge-strobe {
+  0%, 100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.animate-red-strobe {
+  animation: red-edge-strobe 0.36s ease-in-out infinite;
+}
+
+/* Hand tremble at high CPS */
+@keyframes hand-tremble {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-2px, 1.5px);
+  }
+  50% {
+    transform: translate(2px, -1.5px);
+  }
+  75% {
+    transform: translate(-1.5px, -1px);
+  }
+}
+
+.animate-hand-tremble {
+  animation: hand-tremble 0.08s linear infinite;
+}
+
+/* Slam animation for TIME! freeze-frame */
+@keyframes time-slam {
+  0% {
+    transform: scale(2.4) rotate(-4deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(0.95) rotate(1deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.04) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-time-slam {
+  animation: time-slam 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Rank Up flash */
+@keyframes rank-up-glow {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(245, 255, 0, 0.55), inset 0 0 12px rgba(245, 255, 0, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(245, 255, 0, 0.95), inset 0 0 18px rgba(255, 42, 133, 0.45);
+  }
+}
+
+.animate-rank-up {
+  animation: rank-up-glow 0.9s ease-in-out infinite;
+}
+
+/* Neon text glow utilities */
+.glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 243, 255, 0.85), 0 0 22px rgba(0, 243, 255, 0.45);
+}
+
+.glow-magenta {
+  text-shadow: 0 0 8px rgba(255, 42, 133, 0.9), 0 0 24px rgba(255, 42, 133, 0.5);
+}
+
+.glow-yellow {
+  text-shadow: 0 0 8px rgba(245, 255, 0, 0.85), 0 0 22px rgba(245, 255, 0, 0.45);
+}
+
+.glow-red {
+  text-shadow: 0 0 12px rgba(255, 40, 60, 0.95), 0 0 32px rgba(255, 20, 50, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade-grid-floor,
+  .laser-left,
+  .laser-right,
+  .crt-flicker,
+  .animate-panic-pulse,
+  .animate-red-strobe,
+  .animate-hand-tremble {
+    animation: none !important;
+  }
+}
